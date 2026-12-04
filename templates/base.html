@@ -1,0 +1,27 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f2f6fa">
+    <title>{% block title %}NetPulse{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'devices/netpulse.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="{% url 'devices:dashboard' %}" aria-label="NetPulse home">
+            <span class="brand-mark" aria-hidden="true">N</span>
+            <span class="brand-name">NETPULSE<span class="brand-caption">NETWORK OPERATIONS</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a class="{% if request.resolver_match.url_name == 'dashboard' %}is-active{% endif %}" href="{% url 'devices:dashboard' %}">Overview</a>
+            <a class="{% if request.resolver_match.url_name == 'list' %}is-active{% endif %}" href="{% url 'devices:list' %}">Inventory</a>
+            <a href="{% url 'admin:index' %}">Admin</a>
+        </nav>
+        <a class="topbar-status" href="{% url 'devices:list' %}"><span class="status-pulse"></span>MONITORING</a>
+    </header>
+    <main class="page-shell">{% block content %}{% endblock %}</main>
+    <footer class="site-footer"><span>NETPULSE</span><span>Independent Django workspace | SQLite</span></footer>
+</body>
+</html>
