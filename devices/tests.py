@@ -73,6 +73,11 @@ class DashboardInventoryTests(TestCase):
 		self.assertEqual(response.context['totals'], {
 			'total': 3, 'online': 2, 'offline': 1, 'locations': 2,
 		})
+		self.assertEqual(response.context['device_types'], [
+			{'name': 'Router', 'count': 3},
+			{'name': 'Switch', 'count': 0},
+			{'name': 'Server', 'count': 0},
+		])
 
 	def test_inventory_lists_devices_and_admin_add_link(self):
 		make_device()

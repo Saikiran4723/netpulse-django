@@ -11,6 +11,12 @@
     <article class="metric metric-offline"><div class="metric-top"><span>Offline</span><span class="metric-dot"></span></div><strong>{{ totals.offline }}</strong><span class="metric-foot">Requires attention</span></article>
     <article class="metric metric-locations"><div class="metric-top"><span>Locations</span><span class="metric-icon location-icon">L</span></div><strong>{{ totals.locations }}</strong><span class="metric-foot">Distinct sites</span></article>
 </section>
+<section class="type-breakdown" aria-label="Device totals by type">
+    <div class="type-breakdown-heading"><p class="eyebrow">INVENTORY MIX</p><h2>Devices by type</h2></div>
+    {% for item in device_types %}
+    <div class="type-breakdown-item"><span>{{ item.name }}</span><strong>{{ item.count }}</strong></div>
+    {% endfor %}
+</section>
 <section class="content-panel">
     <div class="panel-heading"><div><p class="eyebrow">LATEST RECORDS</p><h2>Recently added devices</h2></div><a class="text-link" href="{% url 'devices:list' %}">View inventory <span aria-hidden="true">&gt;</span></a></div>
     {% if recent_devices %}

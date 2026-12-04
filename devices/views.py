@@ -11,8 +11,16 @@ def dashboard(request):
 		offline=Count('pk', filter=Q(status=Device.Status.OFFLINE)),
 		locations=Count('location', distinct=True),
 	)
+	type_counts = {value: 0 for value, _ in Device.DeviceType.choices}
+	for item in Device.objects.values('device_type').annotate(total=Count('pk')):
+		type_counts[item['device_type']] = item['total']
+
 	return render(request, 'devices/dashboard.html', {
 		'totals': totals,
+		'device_types': [
+			{'name': label, 'count': type_counts[value]}
+			for value, label in Device.DeviceType.choices
+		],
 		'recent_devices': Device.objects.all()[:5],
 	})
 
